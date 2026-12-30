@@ -1,0 +1,1720 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,textwidth=6.28in,textheight=8.70in,headheight=16pt,headsep=14pt,footskip=28pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxmath}
+\usepackage[final]{microtype}
+\usepackage{booktabs,array,enumitem,xcolor,fancyhdr,caption}
+\definecolor{ink}{HTML}{173956}
+\definecolor{link}{HTML}{145276}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link,
+ pdftitle={Finite pinwheel covers under a density budget},
+ pdfauthor={Research project initiated by Juan Camilo Osorio-Oviedo},
+ pdfsubject={Critical horizons in pinwheel covering}}
+\urlstyle{same}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.2em}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}
+\setlength{\abovedisplayshortskip}{3pt plus 2pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt}
+\captionsetup{font=small,labelfont=bf,labelsep=period,skip=6pt}
+\setlist{itemsep=2pt,topsep=5pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=2em}
+\setlist[itemize]{leftmargin=1.55em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Finite covers under a density budget}
+\fancyhead[R]{\small\color{ink}Research preprint}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\raggedbottom
+\widowpenalty=8500
+\clubpenalty=8500
+\allowdisplaybreaks[1]
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Nat}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\life}{\lambda}
+\newcommand{\step}{\nu}
+\newcommand{\clog}{\lfloor\log_2 k\rfloor}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv\string:#1}}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\dd}{\underline{\mathrm d}}
+\newcommand{\ud}{\overline{\mathrm d}}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\Fib}{\operatorname{Fib}}
+\newcommand{\fracpart}[1]{\{#1\}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\one}{\mathbf 1}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\fontsize{22}{26}\selectfont\bfseries
+Finite pinwheel covers\\[2pt]under a density budget\par}
+\vspace{12pt}
+{\normalsize Research project initiated by Juan Camilo Osorio-Oviedo\par}
+\vspace{2pt}
+{\small 30 December 2026 \enspace\textperiodcentered\enspace Preprint awaiting human review\par}
+\end{center}
+
+
+\begin{abstract}
+An agent of period \(p\) can be used at most once in any \(p\)
+consecutive slots. We bound the longest finite schedule that can
+fail, given the number of agents and an upper bound \(\rho\) on
+the sum of their reciprocal periods. For fixed \(\rho\) the
+growth is linear below one, exponential at one and superexponential
+above one. At one we give a finite extension test and an upper
+bound by the \((2k+1)\)-st Fibonacci number for \(k\) agents.
+Below one, the minimum team size at length \(N\) exceeds the
+elementary capacity bound by an unbounded amount with bounded
+mean. For every rational and almost every real budget the
+frequency of excess at least \(y\) has order
+\(\exp\{-\exp(\Theta_\rho(2^y))\}\) in the sense of upper and
+lower natural densities. A dense exceptional set behaves
+differently. As \(\rho\) tends to one from below, we locate the
+excess to within bounded mean absolute error about
+\(\log_2(1/(1-\rho))\) for long windows.
+For small budgets we determine the logarithmic exponent of
+the rounding failure frequency when \(1/\rho\) is not an integer.
+\end{abstract}
+
+\section{The two resource constraints}
+
+A team \(A=(p_1,\ldots,p_k)\) consists of positive integer periods.
+A cover of \(N\) consecutive slots assigns one agent to each of
+\(0,\ldots,N-1\). Visits by agent \(i\) have pairwise distance
+at least \(p_i\). Agents may be unused, and periods may repeat.
+Put
+\[
+ D(A)=\sum_{i=1}^k\frac1{p_i},\qquad
+ \lambda(A)=\sup\{N:A\text{ covers }N\text{ slots}\}.
+\]
+A team \emph{fails} if \(\lambda(A)<\infty\). Equivalently it
+cannot cover all of \(\Z\), by compactness or the finite state
+argument of Jalan~\cite[Lemma~2.3]{J}. Its first missed length
+is \(h(A)=\lambda(A)+1\). The empty team has \(h=1\).
+
+Jalan~\cite[Section~8, Problem~2]{J} asks how large \(h\)
+can be with \(k\) agents. We consider the effect of also limiting
+the density. For \(\rho>0\) define
+\begin{equation}\label{eq:horizon}
+ \F_\rho(k)=\max\{h(A):|A|=k,\ D(A)\le\rho,\ A\text{ fails}\}.
+\end{equation}
+Set \(f(0)=1\). The unrestricted maximum \(f(k)\) is finite
+\cite[Theorem~3.5]{J}. Arbitrarily large equal periods give
+examples in~\eqref{eq:horizon}. We use \(\log\) for the natural
+logarithm, \(\log_2\) for base two, and
+\(U_k=\Fib_{2k+1}\), where \(\Fib_0=0,\ \Fib_1=1\).
+
+\begin{theorem}[Growth at a fixed budget]\label{thm:growth}
+The following bounds hold.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For fixed \(0<\rho<1\), as \(k\to\infty\),
+\[
+ 0\le k-\rho-(1-\rho)(\F_\rho(k)-1)
+      \le \log_2\log_2 k+O_\rho(1).
+\]
+\item \(2^k\le\F_1(k)\le U_k\). In fact
+\(\F_{1+\varepsilon}(k)\le 3U_k\)
+when \(0\le\varepsilon<U_k^{-2}\).
+\item For any integer \(0\le d\le k\) and any \(\rho\ge1+2^{-d}\),
+\[
+                2^d f(k-d)\le\F_\rho(k)\le f(k).
+\]
+In particular, for fixed \(\rho>1\),
+\(\log_2\F_\rho(k)\ge k^2/4-(k/2)\log_2 k-O_\rho(k)\)
+using~\cite[Theorem~1.1]{G}.
+\end{enumerate}
+\end{theorem}
+
+Thus even budgets just above one have different regimes. Part
+(ii) covers an exponentially thin interval above one. For any
+fixed \(0<\alpha<1\), part (iii) already gives a quadratic
+lower bound on the logarithm when
+\(\rho-1\ge 2^{-(1-\alpha)k}\) and \(k\) is large.
+These estimates leave a gap for shrinking excesses.
+They also leave the unrestricted order of \(f(k)\) open.
+
+\subsection{The cost of rounding}
+
+Let \(0<\rho<1\). No team with this budget can cover forever.
+For \(N\ge1\) put
+\[
+ g_\rho(N)=\min\{|A|:D(A)\le\rho,\ \lambda(A)\ge N\},
+ \qquad
+ E_\rho(N)=g_\rho(N)-\bigl(N-(N-1)\rho\bigr).
+\]
+The subtracted term is the real-valued lower bound obtained
+by counting visits. We call the difference the \emph{excess}.
+For example, with \(\rho=1/2\) and \(N=9\) the capacity bound
+is five. To attain it all five periods would need to divide
+eight and the total density would have to equal \(1/2\).
+Five terms of size at least \(1/8\) are too much. Six agents
+suffice by using one agent of period three on slots \(0,3,6\),
+one of period seven on \(1,8\) and four agents of period 168
+on the remaining slots. Thus the excess is one.
+
+For a set of positive integers \(B\) put
+\(\dd(B)=\liminf_{X\to\infty}|B\cap[1,X]|/X\)
+and define \(\ud\) by the limsup. Write
+\(B_\rho(y)=\{N\ge1:E_\rho(N)\ge y\}\).
+No existence of a natural density is presumed.
+
+\begin{theorem}[Fluctuations]\label{thm:tail}
+Fix \(0<\rho<1\).
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The excess is nonnegative and unbounded. For \(N\ge3\),
+\[
+ E_\rho(N)\le\log_2\log_2 N+O_\rho(1).
+\]
+All its positive moments are bounded on average, uniformly over
+initial intervals.
+\item For some \(c>0\), and all sufficiently large \(y\),
+\begin{equation}\label{eq:tailup}
+          \ud(B_\rho(y))\le \exp\{-\exp(c\,2^y)\}.
+\end{equation}
+For every rational \(\rho\) and for Lebesgue almost every
+\(\rho\), there is also a \(C>0\) such that
+\begin{equation}\label{eq:taillo}
+          \dd(B_\rho(y))\ge \exp\{-\exp(C\,2^y)\}
+\end{equation}
+for all sufficiently large \(y\). In this case,
+along \(N=b!\) as \(b\to\infty\),
+\[
+ E_\rho(N)\ge\log_2\log_2\log_2 N-O_\rho(1).
+\]
+\item There is a dense \(G_\delta\) set of budgets on which
+for every \(C>0\) the upper density is strictly smaller
+than the right side of~\eqref{eq:taillo} for arbitrarily large \(y\).
+\end{enumerate}
+\end{theorem}
+
+The constants in Theorem~\ref{thm:tail} may depend on the budget.
+The next theorem gives a uniform estimate.
+Here \(X\) and other interval lengths are positive integers.
+
+\begin{theorem}[Budgets approaching one]\label{thm:uniform}
+Let \(d=\floor{\log_2(1/(1-\rho))}\), \(H=2^d\).
+There are absolute positive constants \(c,C\) such that
+\begin{align}
+ E_\rho(N)&\ge d-\tfrac52
+      &&\text{if }N\ge4(d+1)H^3,\label{eq:uniformlower}\\
+ \frac1X\#\{1\le N\le X:E_\rho(N)\ge d+y\}
+     &\le C\exp(-c2^y)
+      &&\text{for all }X\ge1,\ y\ge0.\label{eq:uniformfinite}
+\end{align}
+For \(y\) larger than an absolute constant,
+\(\ud(B_\rho(d+y))\le\exp\{-\exp(c2^y)\}\).
+In particular, for every fixed \(a>0\),
+\[
+ \sup_{0<\rho<1}\ \limsup_{X\to\infty}
+       \frac1X\sum_{N\le X}|E_\rho(N)-d|^a < \infty .
+\]
+\end{theorem}
+
+\subsection{How often does the capacity bound round correctly?}
+
+Write \(t=N-1\). The integer capacity bound is
+\(N-\floor{\rho t}\). Its failure means exactly \(E_\rho(N)\ge1\).
+A different mechanism appears as the budget tends to zero.
+Define
+\[
+  \beta=1-\frac{1+\log\log 2}{\log 2}=0.086071\ldots,\qquad
+  A(R)=(\log R)^\beta(\log\log R)^2 .
+\]
+
+\begin{theorem}[Small budgets]\label{thm:small}
+Let \(R=1/\rho\) be sufficiently large. With absolute constants,
+\begin{equation}\label{eq:smallupper}
+ \frac{1}{2R}\le\dd(B_\rho(1))
+ \le\ud(B_\rho(1))\ll \frac{A(R)}{R}.
+\end{equation}
+When \(R\) is not an integer we have the stronger bound
+\begin{equation}\label{eq:smalllower}
+ \dd(B_\rho(1))\gg
+ \frac{(\log R)^\beta}{R\sqrt{\log\log R}} .
+\end{equation}
+For irrational budgets the right side can be multiplied by
+\(\log\log R\). For each fixed \(M>0\),
+\(\ud(B_\rho(2))=O_M(R^{-M})\) for all budgets in this range.
+\end{theorem}
+
+Thus for \(R\notin\Nat\) both lower and upper frequencies of a
+rounding failure are \(R^{-1}(\log R)^{\beta+o(1)}\).
+Proposition~\ref{prop:sparse} gives the same exponent for integer
+\(R\) with few divisors, including primes. Throughout, the
+frequency limits in the window length are taken first, with
+the budget fixed. The exponent is the one in Ford's theorem on divisors in a
+dyadic interval~\cite{Ford}. A cheap cover forces one such
+divisor on a nearby integer, at one of a small number of
+scales. Conversely we select disjoint progressions by finding
+divisors on successive scales. The key to the reverse argument
+is to use divisors with no small prime factors~\cite{Rough}.
+This makes a collection of nearby candidates negatively dependent.
+
+As \(\rho\downarrow0\), the excess approaches the uniform law
+on \([0,1]\) in the following sense. For every interval
+\(I\subseteq[0,1]\), the upper and lower frequencies of
+\(E_\rho(N)\in I\) tend to the length of \(I\), uniformly in
+\(I\). The upper and lower means of \(E_\rho(N)^a\) tend to
+\(1/(a+1)\) for every fixed \(a>0\). Indeed, off \(B_\rho(1)\)
+the excess equals \(\{\rho t\}\). These fractional parts are
+equidistributed for irrational \(\rho\) and uniform on a grid
+of mesh at most \(1/R\) for rational \(\rho\). Apply
+Theorems~\ref{thm:small} and~\ref{thm:uniform}, using
+Cauchy--Schwarz with the moment of order \(2a\) on the
+exceptional set.
+
+
+\subsection{Context and methods}
+
+The direction of optimization matters. Jalan's density questions
+ask how \emph{large} a failing team's density can be at fixed
+cardinality or at a specified missed length. A team can have large
+density and perform poorly because its return times are incompatible.
+Here we ask how \emph{long} a team can perform well before its first
+failure, with its total rate limited from above. The number of
+visits by each agent is free. Prescribing those numbers gives a
+different finite model~\cite{Kan}.
+
+Stone's five-agent example and tripling construction~\cite{Trip}
+settled the bounded-ratio part of Jalan's Problem~2. The
+subsequent product construction~\cite{Tensor} proves
+\(\log_2 f(k)\ge k^2/20-5/4\) for \(k\ge10\).
+That bound alone suffices for the growth classification above
+one. The improved coefficient in part (iii) uses the companion
+preprint~\cite{G}. Our use of a period-two prefix is a direct
+specialization of Jalan's compression identity.
+In particular the growth result above one is a transfer of
+existing lower bounds. None of these constructions is used for
+the upper bounds at or near one or for the fluctuation theorems.
+
+Our finite test at one averages over the sum of independent
+uniformly placed slots. Removing one summand exposes a complete
+window for the corresponding agent. At equality the averages
+force every such window to be tight. In the perpetual problem
+the tightness of a repeating schedule at density one follows
+already by counting frequencies, as observed for example
+in~\cite{StonePC}. We need a statement for a single finite word
+and a quantitative version when the density exceeds one.
+
+Below one the issue is how closely disjoint arithmetic
+progressions can approach a given total rate while also
+meeting the two ends of a window efficiently. The approximation
+problem without disjointness is related to the classical theory
+of Egyptian fractions~\cite{Curtiss,Nathanson}. We allow
+repeated denominators. We give the needed approximation estimates
+directly. To control rounding we choose denominators
+depending on the endpoint. A bound for finite intervals of
+endpoints is essential, since the denominators used in this
+construction grow with the length of the window.
+
+\section{A finite extension test}\label{sec:threshold}
+
+Write \(D=D(A)\) and
+\[
+                        S=1+\sum_i(p_i-1).
+\]
+We call a complete window of length \(p_i\) tight for agent \(i\)
+if it contains one visit by that agent.
+
+\begin{lemma}[Averaging]\label{lem:smooth}
+A cover of \(S\) slots requires \(D\ge1\). At equality every
+complete window is tight for its corresponding agent. If
+\(D\le1\), every word covering \(S\) or more slots can be extended
+indefinitely by appending visits.
+\end{lemma}
+\begin{proof}
+Take independent \(X_i\) uniform on \(\{0,\ldots,p_i-1\}\).
+Put \(T=\sum_i X_i\) and \(T_i=T-X_i\). For any complete
+\(S\)-slot block starting at \(a\), conditional on \(T_i=t\),
+the probability that \(a+T\) carries agent \(i\) is either zero
+or \(1/p_i\). Since the slot has exactly one agent, we have
+\begin{equation}\label{eq:averaging}
+ D-1=\sum_i\frac1{p_i}\pr\bigl(
+    [a+T_i,a+T_i+p_i-1]\text{ contains no }i\bigr).
+\end{equation}
+The support of \(T_i\) is the entire integer interval
+\([0,S-p_i]\), by adding intervals. This proves necessity and
+tightness. Sliding the block proves tightness throughout a
+longer word.
+
+Suppose no agent can be appended to the word, and append a
+blank instead. Every agent \(i\) then has a visit in the
+preceding \(p_i-1\) slots. Thus all the windows ending at the
+blank are tight as well. Apply the same random experiment to the
+last \(S\) slots, including the blank. The probability of hitting
+some agent is now \(\sum_i 1/p_i=1\), yet the blank has positive
+probability. This contradiction gives a legal extension.
+Iteration proves the assertion.
+\end{proof}
+
+There is also a quantitative obstruction just above one.
+\begin{lemma}\label{lem:gap}
+If \(D>1\) and \(3S-2\) consecutive slots can be covered, then
+\[
+            D-1\ \ge\ \frac1{p_i(S-p_i+1)}
+                    \ \ge\ \frac1{S^2}
+\]
+for at least one \(i\).
+\end{lemma}
+\begin{proof}
+On slots \(0,\ldots,3S-3\) take the central block
+\([S-1,2S-2]\). By~\eqref{eq:averaging}, it contains an
+empty \(p_i\)-window for some \(i\). Write \(b\) for its start.
+In~\eqref{eq:averaging} sum over \(a=b-(S-p_i),\ldots,b\).
+All these blocks fit. Each value of \(T_i\) places the window at
+\(b\) for exactly one summand, so the sum is at least \(1/p_i\).
+\end{proof}
+
+\subsection{Removing the dependence on the periods}
+
+Order \(p_1\le\cdots\le p_k\). We use the sorted-suffix
+argument of~\cite{Tensor}, with bounds specific to the prefix
+budget. Write \(A_j=(p_1,\ldots,p_j)\).
+If \(A_j\) misses length \(u\) and \(A\) covers
+\((k-j+1)u\) slots, then
+\begin{equation}\label{eq:mark}
+                 p_{j+1}\le(k-j)u \qquad(0\le j<k).
+\end{equation}
+Indeed, mark the slots using labels beyond \(j\).
+Each \(u\)-block contains a mark. The first \(k-j+1\) marks
+exist, with consecutive gaps at most \(u\). Some label repeats
+within their span.
+
+The odd-indexed Fibonacci numbers satisfy
+\begin{equation}\label{eq:fib}
+ U_0=1,\qquad U_k=1+\sum_{j<k}(k-j)U_j,\qquad
+ U_k\ge(k-j+1)U_j\quad(0\le j\le k).
+\end{equation}
+For the identity, take successive differences and use
+\(\sum_{j<k}U_j=\Fib_{2k}\), which telescopes. The inequality
+follows from \(U_{j+1}\ge2U_j\).
+
+\begin{proof}[Proof of Theorem~\ref{thm:growth}\textup{(ii)}]
+First assume \(D\le1\). Every prefix of a failing team fails,
+since it could otherwise serve alone. Suppose such a team
+covers \(U_k\) slots. By induction on \(k\), each proper
+prefix misses \(U_j\) slots. The empty team starts the induction.
+Apply~\eqref{eq:mark} and~\eqref{eq:fib} to get
+\[
+              S\le 1+\sum_{j<k}(k-j)U_j=U_k.
+\]
+This contradicts Lemma~\ref{lem:smooth}.
+For the lower bound use periods \(2,4,\ldots,2^k\).
+Their density is \(1-2^{-k}\). Among the integers from \(1\)
+to \(2^k-1\), assign \(2^{i-1}\) modulo \(2^i\) to agent \(i\).
+These classes cover the required interval.
+
+Now assume \(D-1<U_k^{-2}\) and suppose a failing team covers
+\(3U_k\) slots. Again use induction, this time for the asserted
+bound \(3U_k\). Each proper prefix satisfies
+\(D(A_j)-1<U_j^{-2}\), so~\eqref{eq:mark} gives
+\[
+             p_{j+1}\le 3(k-j)U_j\le 3(U_k-1)\le U_k^2 .
+\]
+It follows that \(D(A_j)<1\) for every proper prefix, since
+otherwise \(D\ge 1+1/p_{j+1}\).
+The first part of the proof therefore gives the stronger
+prefix bounds \(U_j\), and again \(S\le U_k\).
+For \(D\le1\) we already have a contradiction. For \(D>1\)
+use Lemma~\ref{lem:gap}.
+\end{proof}
+
+\subsection{Transferring long finite covers}
+
+\begin{proof}[Proof of Theorem~\ref{thm:growth}\textup{(iii)}]
+A failing team has density less than two. Indeed, round its
+periods up to powers of two. If the original density is at
+least two the rounded density is at least one. In order of
+increasing rounded period, assign an unused residue class
+modulo that period until all slots are filled. This works
+because every earlier modulus divides the current one.
+
+Prepend a period two and double all existing periods. This
+doubles \(h\) and replaces \(D\) by \((1+D)/2\), the case
+\(a=2\) of~\cite[Theorem~3.1]{J}. For completeness, put the
+new agent at the two ends and between all successive visits
+of an old word. Conversely, in a cover of length \(2n\) there
+are at least \(n\) visits by old agents, with gaps at most two
+between successive such visits. Deleting the new agent gives
+a legal word for the original periods. These two statements
+prove the exact identity for \(h\).
+Apply the operation \(d\) times to a team attaining \(f(k-d)\).
+The resulting density is \(1+2^{-d}(D-1)<1+2^{-d}\).
+The last assertion follows from the cited lower bound with
+\(d\) fixed.
+\end{proof}
+
+
+\section{Counting visits and constructing covers}\label{sec:construct}
+
+Fix \(0<\rho<1\). A team with \(D\le\rho\) covering \(N\)
+slots uses each label \(i\) some number \(n_i\) of times. Write
+\[
+ s_i=1+\frac{N-1}{p_i}-n_i\ge0,\qquad
+ E(A,N)=k-N+(N-1)\rho .
+\]
+The nonnegativity follows by comparing the first and last
+visits. Summing gives the identity
+\begin{equation}\label{eq:slack}
+             E(A,N)=(N-1)(\rho-D)+\sum_i s_i.
+\end{equation}
+This proves finite lifetime and the capacity lower bound on
+\(g_\rho(N)\). A team of \(N\) agents with sufficiently large
+periods always suffices, so a minimum exists. For a minimum
+team \(E(A,N)=E_\rho(N)\), and every label is used.
+
+It is useful that a feasible team can be enlarged by one
+without increasing its density. Replace any agent of period
+\(p\) by two of period \(2p\) and alternate their assignments.
+Consequently for \(N,k\ge1\),
+\begin{equation}\label{eq:inverse}
+           g_\rho(N)\le k
+           \quad\Longleftrightarrow\quad
+           N\le\F_\rho(k)-1 .
+\end{equation}
+
+\subsection{Disjoint progressions}
+
+At level \(i\ge1\) one may use a label of period
+\(p_i=2^i q_i\), \(q_i\) a positive integer, in the slots
+\begin{equation}\label{eq:residue}
+                  t\equiv 2^{i-1}\pmod {2^i q_i}.
+\end{equation}
+These progressions are disjoint as \(i\) varies.
+Suppose that after using a finite collection of them the
+unspent density is \(\delta>0\). Give each remaining slot
+its own label, all with periods sufficiently large that their
+total density is at most \(\delta\). If \(s_i\) refers to the
+visits of progression \(i\) in \([0,N-1]\), then
+\begin{equation}\label{eq:cost}
+                   E_\rho(N)\le(N-1)\delta+\sum_i s_i .
+\end{equation}
+This follows by counting the new labels as \(N-\sum_i n_i\).
+A progression missing the window may simply retain its unused
+label in this upper bound.
+
+Set \(u_i=\{(N-1)/(2^i q_i)\}\), where braces denote fractional
+part. Counting the terms of~\eqref{eq:residue} gives
+\begin{equation}\label{eq:round}
+           s_i=u_i+\one_{\{u_i<1/(2q_i)\}}\le1+\frac1{2q_i}.
+\end{equation}
+In particular \(s_i\) can slightly exceed one. The endpoint
+offset is relevant even when \(N\) is small.
+
+\begin{lemma}[Greedy preparation]\label{lem:greedy}
+Uniformly for \(0<\rho\le3/4\), there is a sequence of choices
+with positive residual throughout and, at the start of level
+\(i\), 
+\[
+                Q_i=\frac1{2^i\delta_{i-1}}
+                    \ge \exp(c_0 2^i)
+\]
+for all \(i\) beyond an absolute constant.
+Here \(\delta_j=\rho-\sum_{i\le j}1/p_i\).
+The first \(m\) levels cost at most \(m+C_0\) in the sum
+in~\eqref{eq:cost}, for absolute \(c_0>0,C_0\).
+\end{lemma}
+\begin{proof}
+Put \(v=2^{i-1}\delta_{i-1}\) at the start of a level. The
+next value is \(2v-1/q_i\), which is positive if \(q_i>Q_i\).
+When \(1/2<v\le3/4\), take \(q_i=1\), leaving a value
+in \((0,1/2]\). When \(9/20\le v\le1/2\), take \(3\)
+and then \(1\) in two successive levels. This leaves
+\(4v-5/3\in[2/15,1/3]\), with a positive intermediate value.
+
+For \(0<v<9/20\) take \(q_i=\floor{Q_i}+1\).
+If \(v>1/4\), the next value is \(2v-1/2\le(8/9)v\).
+For \(v\le1/4\) it is at most
+\(4v^2/(1+2v)\le(2/3)v\).
+Thus \(Q_i\ge4\) within a bounded number of levels.
+Thereafter the greedy choice obeys
+\begin{equation}\label{eq:next}
+ Q_{i+1}=\frac{Q_i q_i}{2(q_i-Q_i)}
+             \ge Q_i^2/2 .
+\end{equation}
+Iterate on \(Q_i/2\). In particular \(\sum_i1/q_i\) is bounded
+by an absolute constant, so~\eqref{eq:round} proves the cost bound.
+\end{proof}
+
+\begin{remark}
+Formula~\eqref{eq:round} explains why it is useful to keep
+a small positive residual. An exact finite expansion of \(\rho\)
+would leave no room to give a positive period to each remaining
+singleton.
+\end{remark}
+
+\subsection{Moving to a smaller budget}
+
+Put \(\eta=1-\rho\), \(d=\floor{\log_2(1/\eta)}\) and
+\(a=\max(0,d-1)\). Use the first \(a\) levels with \(q_i=1\).
+This covers all slots except multiples of \(2^a\).
+For this paragraph translate the indexing to \(1,\ldots,N\),
+so that \(M=\floor{N/2^a}\) slots remain. Cover those slots
+by an \(M\)-slot word with budget
+\[
+                  \rho'=1-2^a\eta\in(0,3/4]
+\]
+and multiply its periods by \(2^a\). The total density is at
+most \(\rho\). For \(M\ge1\) we obtain
+\begin{equation}\label{eq:dilute}
+ g_\rho(N)\le a+g_{\rho'}(M),\qquad
+ E_\rho(N)\le a+E_{\rho'}(M).
+\end{equation}
+In the second inequality the difference of the capacity
+terms is \(\rho'-\rho+\eta(2^aM-N)\le0\).
+For \(M=0\) we have \(E_\rho(N)\le a\).
+
+For \(\rho'\le3/4\), Lemma~\ref{lem:greedy} permits us to stop
+as soon as \(Q_i>M\). Then \((M-1)\delta_{i-1}<1\).
+It follows for all budgets that
+\begin{equation}\label{eq:point}
+ E_\rho(N)\le d+\log_2\log_2(4+N/2^d)+O(1)
+\end{equation}
+with an absolute constant. This is the pointwise upper bound
+of Theorem~\ref{thm:tail}.
+
+For \(L=\F_\rho(k)-1\), \eqref{eq:inverse} gives
+\(g_\rho(L)\le k<g_\rho(L+1)\). Since \(L\ge k\),
+\[
+       0\le k-\rho-\eta L <\eta+E_\rho(L+1).
+\]
+In particular \(L\le(k-\rho)/\eta\), and~\eqref{eq:point}
+proves Theorem~\ref{thm:growth}\textup{(i)}.
+
+
+\section{Windows divisible by many periods}\label{sec:lower}
+
+At a multiple of every small period, each fast agent incurs
+nearly a unit of excess. We first bound the total rate of all
+other agents. The following estimates apply to any minimum team.
+
+\begin{lemma}\label{lem:slow}
+Put \(E=E_\rho(N)\). For every integer \(b\ge1\),
+\[
+             \sum_{p_i>b}\frac1{p_i}
+                    \le C\left(\frac1b+\sqrt{E/b}\right)
+\]
+with an absolute constant \(C\).
+\end{lemma}
+\begin{proof}
+Write \(a_i\) for the first slot served by \(i\).
+The last visit is no earlier than \(a_i+(n_i-1)p_i\),
+so \(s_i\ge a_i/p_i\). If \(t\) periods lie in \((P,2P]\),
+the distinct nonnegative starting slots give
+\[
+          E\ge \sum_{P<p_i\le2P}s_i
+             \ge\frac{0+1+\cdots+(t-1)}{2P}
+             =\frac{t(t-1)}{4P}.
+\]
+Thus the rate of this group is at most
+\(t/P\le1/P+2\sqrt{E/P}\). Sum over \(P=2^j b\), \(j\ge0\).
+\end{proof}
+
+Assume \(b!\mid N\), \(b\ge2\).
+Let \(m\) count the periods at most \(b\) and \(D_m\) be
+their total rate. These periods divide \(N\), so each such
+agent appears at most \(N/p_i\) times. In particular they
+cannot fill the window alone. Since an additional agent has
+positive rate, \(D_m<\rho\). Also
+\begin{equation}\label{eq:factorial}
+ \begin{split}
+    m-D_m&\le E,\\
+   0<\rho-D_m
+      &\le\frac{E}{N-1}+C\left(\frac1b+\sqrt{E/b}\right).
+ \end{split}
+\end{equation}
+The first inequality sums \(s_i\ge1-1/p_i\). The second
+uses~\eqref{eq:slack} and Lemma~\ref{lem:slow}.
+
+For any fixed number of unit fractions, their sums cannot
+approach a fixed positive number strictly from below. Indeed,
+pass to a subsequence on which each denominator is constant
+or tends to infinity. The constant terms already sum to the
+limit. The same argument applies to a bounded number of terms.
+Thus~\eqref{eq:factorial} proves
+\[
+                       E_\rho(b!)\longrightarrow\infty
+\]
+for every \(0<\rho<1\). In fact, for each fixed threshold, all
+multiples of some factorial exceed it.
+
+\subsection{How close can a short sum come?}
+
+We use a quantitative version that treats rational and generic
+budgets in the same proof. The rational estimate is much weaker
+than a description of best approximants. Classical results
+for the target one go back to Curtiss~\cite{Curtiss} and
+Takenouchi~\cite{Takenouchi}, and recent work of Kova\v c and Tang~\cite{KT}
+treats eventual greediness for rational targets. Our application
+does not require best approximants to be greedy.
+
+\begin{lemma}\label{lem:egypt}
+For every rational \(x\in(0,1)\) and for Lebesgue almost
+every \(x\in(0,1)\) there is a constant \(C_x\) such that
+for all positive integers \(d_1,\ldots,d_m\), repetitions allowed,
+\[
+                \sum_{j=1}^m\frac1{d_j}<x
+       \quad\Longrightarrow\quad
+          x-\sum_{j=1}^m\frac1{d_j}
+                     \ge \exp(-C_x 2^m).
+\]
+\end{lemma}
+\begin{proof}
+Put \(W(d)=A d(1+\log d)^2\), choosing \(A\ge1\) so
+\(\sum_{d\ge1} W(d)^{-1}<1\).
+For the indicated \(x\), there is a constant \(0<c_x\le e^{-1}\)
+such that every positive residual satisfies
+\begin{equation}\label{eq:prod}
+                   x-\sum_j 1/d_j\ge c_x\prod_j W(d_j)^{-1}.
+\end{equation}
+For rational \(x=a/b\) use the denominator \(b\prod_j d_j\).
+For the metric claim remove, to the right of every such sum,
+an open interval of length \(c\prod_j W(d_j)^{-1}\).
+The sum of these lengths over all finite ordered lists,
+including the empty list, is \(O(c)\) by the geometric series.
+Let \(c\downarrow0\). Only a null set fails to admit some \(c_x\).
+
+Order the denominators nondecreasingly. Write
+\[
+  \delta_j=x-\sum_{i\le j}1/d_i,\qquad
+  S_j=\log(1/c_x)+\sum_{i\le j}\log W(d_i).
+\]
+By~\eqref{eq:prod}, \(\log(1/\delta_j)\le S_j\).
+A step \(j\) is marked when \(d_j\le 2/\delta_{j-1}\).
+Every unmarked step leaves more than half its previous residual.
+If \(h<j\) is the preceding mark, using \(h=0\) at the start,
+put \(b=j-h\). Then for all \(h<i\le j\),
+\[
+               \log d_i\le\log d_j\le S_h+b\log 2 .
+\]
+Consequently, at successive marks,
+\begin{equation}\label{eq:marks}
+      S_j\le(b+1)S_h+O\bigl(b^2+b\log(2+S_h+b)\bigr).
+\end{equation}
+First this gives \(S_j\le K^b S_h\) for an absolute \(K>1\),
+since \(S_h\ge1\) and the resulting polynomial in \(b\)
+is bounded by an exponential. Iteration gives
+\(\log S_h=O_x(1+h)\) at marks. Now divide~\eqref{eq:marks}
+by \(2^j\). Since \(b+1\le2^b\),
+\[
+                  \frac{S_j}{2^j}\le\frac{S_h}{2^h}
+                                      +O_x(j^2/2^j).
+\]
+Summing proves \(S_j=O_x(2^j)\) at every mark.
+The final unmarked steps add at most \(m\log 2\) to the
+logarithm of the inverse residual, also when there are no
+marks at all.
+\end{proof}
+
+\begin{proof}[Proof of the lower frequency bound in Theorem~\ref{thm:tail}]
+Suppose \(E<y\) in~\eqref{eq:factorial}. Then \(m<y+1\)
+and the left side \(\rho-D_m\) is at least
+\(\exp(-2C_\rho 2^y)\) by Lemma~\ref{lem:egypt}.
+For large \(y\) the right side is smaller than this
+whenever \(b\ge\exp(K_\rho 2^y)\) with \(K_\rho\) sufficiently
+large, since \(N\ge b!\).
+Thus all multiples of
+\(b!=\bigl(\ceil{\exp(K_\rho 2^y)}\bigr)!\)
+belong to \(B_\rho(y)\). They have density \(1/b!\),
+which proves~\eqref{eq:taillo} using
+\(\log(b!)\le b\log b\).
+Taking \(y=\log_2\log_2 b-O_\rho(1)\) with the constant
+sufficiently large gives the assertion along factorials.
+\end{proof}
+
+
+\section{Choosing periods to fit the endpoint}\label{sec:upper}
+
+The construction in Section~\ref{sec:construct} costs about
+one unit per occupied level in the worst case. For most
+endpoints we can keep all later rounding costs summable.
+We give two frequency estimates. Periodicity gives the sharper
+one on every fixed scale. A uniform estimate is needed to sum
+over the growing range of scales.
+
+\subsection{One interval of choices}
+
+Write \(t=N-1\) and \(\epsilon_i=(i+1)^{-2}\).
+Call \(q\) good at level \(i\) if
+\begin{equation}\label{eq:good}
+       \left\{\frac{t}{2^i q}\right\}
+                   \in [\epsilon_i/2,\epsilon_i).
+\end{equation}
+Let \(R\) be a sufficiently large power of two and
+\(1\le i\le\frac1{12}\log_2(2R)\).
+For any interval \(J\) of
+\[
+              l=\floor{R^{3/4}/4}
+\]
+consecutive integers in \([R,3R]\), let \(B_{i,J}\) be the
+set of \(N\) for which no \(q\in J\) is good. This is a
+periodic set. Write \(d(B)\) for the natural density when it
+exists, and \(\pr_X\) for uniform probability on \(1\le N\le X\).
+
+\begin{lemma}\label{lem:prob}
+With absolute constants and uniformly in the choices above,
+\begin{align}
+   d(B_{i,J})&\le \exp(-c l\epsilon_i),\label{eq:crt}\\
+   \pr_X(B_{i,J})&\le
+     C\epsilon_i^{-2}
+     \left(\frac1l+\frac{\log R}{R}+\frac{2^iR^2}{X}\right).
+          \label{eq:moment}
+\end{align}
+\end{lemma}
+\begin{proof}
+We first show that at least \(c_1l\) of the integers in \(J\)
+have a prime factor greater than \(l\). Consider
+\[
+               \frac{\prod_{q\in J}q}{l!}
+                    \ge(R/l)^l .
+\]
+This is a binomial coefficient. For each prime \(p\le l\)
+and power \(p^a\le3R\), the number of multiples in \(J\)
+differs from \(\floor{l/p^a}\) by at most one. Thus all powers
+of \(p\) together contribute at most \(\log(3R)\) to the
+logarithm of the quotient. The elementary bound
+\(\pi(l)=O(l/\log l)\) shows that the small primes contribute
+\(O(l)\) in total. To recall the bound, the primes in
+\((m,2m]\) divide \(\binom{2m}{m}\le4^m\). Sum their logarithms
+on dyadic intervals to bound the sum up to \(l\) by \(O(l)\),
+then count primes above and below \(\sqrt l\) separately.
+
+Since \(l>\sqrt{3R}\) for large \(R\), each remaining prime
+occurs in just one \(q\), once, and two such primes cannot
+belong to the same \(q\). Each contributes at most
+\(\log(3R)\), whereas \(l\log(R/l)\gg l\log R\).
+This proves the claim.
+
+Take \(t\) uniformly modulo the least common multiple of the
+\(2^i q\), \(q\in J\). For each of the selected integers \(q\)
+let \(\ell_q>l\) be its prime factor. Condition on the residue
+modulo the common period divided by \(\prod_q\ell_q\), with
+this product over the selected integers only. The remaining
+residues are independent by the Chinese remainder theorem.
+For each selected \(q\), the fractional part in~\eqref{eq:good}
+then runs over \(\ell_q\) equally spaced points, using only
+the corresponding free residue. Its conditional chance of
+success is at least \(\epsilon_i/2-1/\ell_q\ge\epsilon_i/3\).
+Multiplying the conditional failure bounds proves~\eqref{eq:crt}.
+
+For the finite estimate let \(I_q\) be the indicator of
+\eqref{eq:good}, and put \(u=\epsilon_i/2\).
+For two distinct \(q,r\) in \(J\) set \(g=\gcd(q,r)\).
+Over their common period condition on \(t\bmod 2^i g\).
+The remaining residues modulo \(q/g\) and \(r/g\)
+are independent. The two conditional means differ from \(u\)
+by at most \(g/q\) and \(g/r\), respectively.
+In particular
+\(\big|\E[(I_q-u)(I_r-u)]\big|\) is \(O(g/R)\).
+On restricting to the first \(X\) integers the incomplete
+period costs \(O(2^i R^2/X)\).
+For the off-diagonal sum,
+\[
+ \sum_{\substack{q,r\in J\\q\ne r}}\gcd(q,r)
+   \le \sum_{d\le l}d(2l/d)^2=O(l^2\log l),
+\]
+since \(g\le|q-r|<l\). Each diagonal term is at most one.
+Thus \(\E_X(\sum_{q\in J}(I_q-u))^2\) is at most a constant
+times \(l^2\) times the parenthesis in~\eqref{eq:moment}.
+On \(B_{i,J}\) the square is \(l^2u^2\), as required.
+\end{proof}
+
+\subsection{An adaptive choice without an independence assumption}
+
+We state the extension step for any fixed set of initial levels.
+This will also permit very close approximations to special budgets.
+
+\begin{lemma}[Finishing a prefix]\label{lem:finish}
+Suppose that some of the levels \(1,\ldots,i_0-1\)
+in~\eqref{eq:residue} have been used, leaving residual
+\(\delta>0\). Assume their total slack is at most \(A\) for
+all \(N\). Suppose \(T=1/(2^{i_0}\delta)\) is sufficiently
+large and \(i_0\le\frac1{12}\log_2 T\). Then for absolute
+constants \(c,C,C_1>0\),
+\begin{align}
+   \pr_X(E_\rho(N)\ge A+C_1)&\le C T^{-1/3}
+                                &&(X\ge1),\label{eq:finishfinite}\\
+   \ud(B_\rho(A+C_1))&\le C\exp(-T^c).
+                                  \label{eq:finishlimit}
+\end{align}
+\end{lemma}
+\begin{proof}
+For \(N\le X\), when the current \(Q=1/(2^i\delta)\)
+is less than \(X^{1/3}\), seek a good integer
+\begin{equation}\label{eq:qinterval}
+                         Q<q\le Q+Q^{3/4}.
+\end{equation}
+This costs \(s_i<\epsilon_i\) by~\eqref{eq:round}, since
+\(1/(2q)<\epsilon_i/2\) in our range.
+The next value of \(Q\) is
+\[
+                     \frac{Qq}{2(q-Q)}\ge Q^{5/4}/2,
+\]
+so the inequality \(i\le(\log_2 Q)/12\) persists if the
+initial \(T\) is sufficiently large.
+When \(Q\ge X^{1/3}\), at most three ordinary greedy choices
+as in~\eqref{eq:next} suffice to make \(Q>X\).
+Indeed two give at least \(Q^4/8\), and we start this step
+at \(Q\ge T\). The residual then costs less than one.
+Thus, provided each search succeeds, \eqref{eq:cost} is
+strictly less than \(A+C_1\) for an absolute \(C_1\),
+by summability of the \(\epsilon_i\).
+
+To bound the risk of a failed search, in each band
+\(R\le Q<2R\) use the fixed grid of disjoint intervals of
+\(l\) integers starting at \(R+jl\), \(j=0,1,\ldots\),
+retaining those contained in \([R,3R]\).
+One such interval lies wholly in~\eqref{eq:qinterval}, since
+that range has length at least \(4l\) and is contained
+in \([R,3R]\) for large \(R\).
+Let \(B_R\) be the union of all \(B_{i,J}\)
+for this grid and all admissible \(i\).
+This entails \(O(R^{1/4}\log R)\) tests.
+Every failed search is covered by this fixed family, even
+though the current \(Q\) depends on all earlier choices.
+
+From~\eqref{eq:crt} we get \(d(B_R)\le\exp(-R^{1/2})\)
+for all sufficiently large \(R\). From~\eqref{eq:moment},
+when \(R\le X^{1/3}\),
+\[
+ \pr_X(B_R)\ll
+ R^{1/4}(\log R)^5
+       (R^{-3/4}+R^{-1}\log R+R^{-11/12})
+ \ll R^{-1/3}.
+\]
+Only dyadic \(R\) with \(T/2\le R\le X^{1/3}\) arise.
+Summing gives~\eqref{eq:finishfinite}.
+For the sharper limit truncate the bands at any fixed \(M\).
+Those above \(M\) cost \(O(M^{-1/3})\) uniformly in \(X\).
+Take the limsup in \(X\) on the finitely many remaining bands,
+using periodicity there, then let \(M\to\infty\). The sum of
+\(\exp(-R^{1/2})\) over dyadic \(R\ge T/2\) gives
+\eqref{eq:finishlimit}.
+\end{proof}
+
+\begin{proof}[Upper tails and exceptional budgets]
+For \(\rho\le3/4\), take \(m=\floor{y}-C_2\) ordinary
+preparation levels, with \(C_2\) an absolute integer large
+enough that \(A+C_1=m+C_0+C_1\le y\).
+For all sufficiently large \(y\), Lemma~\ref{lem:greedy}
+gives \(T\ge\exp(c'2^y)\) and satisfies the index hypothesis
+in Lemma~\ref{lem:finish}. Its two conclusions give the bounds
+in Theorem~\ref{thm:uniform} for this range of budgets
+even without the shift by \(d\). Enlarge \(C\) for bounded \(y\)
+in the finite estimate.
+
+For general \(\rho\), use~\eqref{eq:dilute}. Each positive
+\(M\le\floor{X/2^a}\) has at most \(2^a\) preimages among the
+\(N\)'s. Since \(2^a\floor{X/2^a}\le X\), both bounds transfer
+with the shift by \(d\), for positive \(y\).
+This proves the upper frequency estimates, including
+\eqref{eq:tailup} for fixed \(\rho\). Summing the finite
+estimate over integer levels with weights \((j+1)^a\)
+bounds every positive moment of \((E_\rho(N)-d)_+\),
+where \(a>0\) is now a moment order.
+
+For the exceptional set let
+\[
+ \mathcal U_n=
+ \bigcup_{m\ge n}\ \bigcup_{0<j<2^m}
+ \left(\frac j{2^m},\,\frac j{2^m}+\exp(-m2^m)\right)
+        \cap (0,1).
+\]
+Each set is open and dense, by the availability of arbitrarily
+fine dyadic grids. Their intersection is dense by the Baire
+category theorem. For a budget in that intersection, at
+arbitrarily large \(m\) use the binary digits of \(j/2^m\)
+to choose levels \(i\le m\) with \(q_i=1\), leaving all other
+levels through \(m\) empty. The sum of their slacks is at most \(m\).
+Indeed, all \(m\) dyadic classes together cover exactly the
+positive slots not divisible by \(2^m\), and their total
+slack is \(m-\{(N-1)/2^m\}\). Omitting classes can only
+decrease this sum.
+This leaves \(T>\exp(m2^m)/2^{m+1}\) at level \(m+1\).
+By~\eqref{eq:finishlimit} the upper density at
+\(y=m+C_1\) is below
+\(\exp\{-\exp(C2^y)\}\) for every fixed \(C\) once \(m\)
+is sufficiently large. This proves Theorem~\ref{thm:tail}\textup{(iii)}.
+\end{proof}
+
+
+\section{The location of the excess near one}\label{sec:location}
+
+We prove the remaining part of Theorem~\ref{thm:uniform}. Two
+features account for the logarithm. The short periods must
+behave like disjoint progressions on a long subinterval. Also
+the two endpoints of a word charge almost one unit per short
+period when averaged over small changes of length.
+
+\subsection{Averaging the endpoints}
+
+For a positive integer \(H\) with \(4H\le N\), trim \(x\)
+slots from each end, with \(x\) uniform on \(0,\ldots,H-1\).
+Keep all labels. Denote the slack of label \(i\) on this
+shorter word by \(s_i(x)\). Put
+\[
+ w(z)=
+ \begin{cases}
+          z,&0\le z\le 1/2,\\
+          1-1/(4z),&z\ge1/2.
+ \end{cases}
+\]
+This function is increasing and concave.
+
+\begin{lemma}\label{lem:trim}
+For any cover of \(N\) slots by a team with \(D\le\rho=1-\eta\),
+\[
+       E(A,N)+(H-1)\eta
+        \ \ge\ \sum_i \E s_i(x)
+        \ \ge\ \sum_i w(H/p_i)-D .
+\]
+\end{lemma}
+\begin{proof}
+The first inequality follows from~\eqref{eq:slack} on
+the shorter word and \(\E(2x)=H-1\).
+Fix a label and write \(p\) for its period.
+Partition the \(H\) choices of \(x\) into consecutive blocks of
+size \(p\) and a possible last block of size \(r<p\).
+In any block of size \(u\le p\), take the distance from the
+new left end to the first visit, truncated at \(u-1\).
+When no visit occurs take the truncated value \(u-1\).
+For \(1\le t<u\), at most \(t\) choices in this block can have
+distance less than \(t\). Indeed the starts that see a visit
+in their first \(t\) slots lie in intervals of \(t\) consecutive
+integers with right ends spaced by at least \(p\). Any
+\(p\) consecutive starts contain at most \(t\) such integers.
+Thus the sum of the distances is at least \(u(u-1)/2\).
+The same estimate holds from the right.
+
+When the label occurs, the sum of both distances is at most
+\(p\,s_i(x)\), by comparing its first and last visits.
+If it is absent, \(p\,s_i(x)=p+N-2x-1\ge 2(u-1)\).
+Writing \(H=mp+r\), we obtain
+\[
+ \E s_i(x)\ge
+ \frac{mp(p-1)+r(r-1)}{Hp}
+ =1-\frac1p-\frac{r(p-r)}{Hp}
+ \ \ge\ w(H/p)-\frac1p .
+\]
+For \(H/p\ge1/2\) use \(r(p-r)\le p^2/4\).
+Otherwise \(r=H\) gives equality in the last inequality.
+\end{proof}
+
+\subsection{A long interval of exact spacing}
+
+\begin{lemma}\label{lem:short}
+Suppose \(H=2^d\), \(N\ge4(d+1)H^3\) and \(E(A,N)\le d\).
+In nondecreasing order of periods, for \(0\le j\le d\) with \(j\le k\),
+\begin{equation}\label{eq:prefix}
+                        \sum_{i=1}^j\frac1{p_i}\le1-2^{-j}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For \(p_i\le H\), at most \(p_i s_i\) complete windows of length
+\(p_i\) miss agent \(i\). In fact all visits together cover
+\(p_i n_i\) window starts on the unrestricted integer line.
+The sets of starts are disjoint and at most \(2(p_i-1)\)
+starts are lost at the ends. Subtract the remaining count from
+\(N-p_i+1\).
+
+Among the \(N-H+1\) starts common to all these window lengths
+at most \(H\sum s_i\le Hd\) have any miss. There are at least
+\(H^2\) consecutive starts without one. Otherwise each gap
+between bad starts, including the two exterior pieces, contains
+at most \(H^2-1\) good starts, giving fewer than
+\((Hd+1)H^2\) starts in total.
+On the interval of \(H^2\) good starts the visits of each
+such agent agree with one residue class modulo \(p_i\).
+Indeed the first window is tight, and comparison with each
+next window gives equality of the indicators at distance \(p_i\).
+The classes are disjoint on the whole integer line. An
+intersection would occur in this interval because the pairwise
+least common multiple is at most \(H^2\).
+
+Any \(j\) of these classes miss a fraction at least \(2^{-j}\)
+of the integers. To see this, take residues modulo their least
+common multiple and choose an uncovered point, which exists
+since \(D<1\). The Chinese remainder theorem and expansion in
+prime-power digits give independent uniform digits in the
+uniform residue. Each class fixes some of these digits. For
+each class, pick one fixed digit on which it differs from the
+uncovered point and forbid its fixed value. For a digit with
+\(p\) possibilities at most \(p-1\) distinct values are forbidden.
+If their number is \(v\), the allowed fraction
+\(1-v/p\) is at least \(1/(v+1)\ge 2^{-v}\).
+Multiply over digits, using that the total number of prohibitions
+is at most \(j\). This proves~\eqref{eq:prefix} for prefixes
+of short periods. Each subsequent term with \(p_i>H\) contributes
+at most \(1/H\le2^{-i}\) for \(i\le d\), proving the rest.
+\end{proof}
+
+\begin{proof}[Proof of~\eqref{eq:uniformlower}]
+Use a minimum team. Put \(E=E_\rho(N)\) and suppose \(E\le d\),
+as otherwise the assertion holds. Write \(x_i=H/p_i\),
+\(z_i=H/2^i\) for \(1\le i\le d\) in the latter sequence.
+We have \(H\eta\le1\), so by~\eqref{eq:slack}
+\[
+             \sum_i x_i\ge \sum_{i=1}^d z_i-\Delta,
+             \qquad \Delta=\frac{HE}{N-1}.
+\]
+For \(t\ge0\) let \(j\) count the \(x_i\)'s at least \(t\).
+If \(j\ge d\) then \(\sum_i\min(x_i,t)\ge dt\).
+Otherwise~\eqref{eq:prefix} bounds the sum of the first \(j\)
+entries, so in both cases
+\[
+             \sum_i \min(x_i,t)\ge
+                \sum_{i=1}^d\min(z_i,t)-\Delta .
+\]
+Indeed for \(j<d\) the left side is at least
+\(jt+\sum_{i=j+1}^d z_i-\Delta\).
+Use
+\[
+              w(x)=\int_{1/2}^\infty \min(x,t)\,\frac{dt}{2t^3},
+              \qquad \int_{1/2}^\infty\frac{dt}{2t^3}=1 .
+\]
+All \(z_i\ge1\). Hence
+\[
+ \sum_i w(x_i)\ge d-\sum_{i=1}^d\frac{2^i}{4H}-\Delta
+                 \ge d-\tfrac12-\Delta.
+\]
+By Lemma~\ref{lem:trim}, \(E\ge d-1/2-\Delta-D-(H-1)\eta\).
+Since \(\Delta\le Hd/(N-1)\le1/H\), \(D\le1\) and
+\((H-1)\eta\le1-1/H\), this proves the assertion.
+Together with~\eqref{eq:uniformfinite}, it gives the stated
+limsup of the moments. For each fixed budget the finite initial
+interval excluded from~\eqref{eq:uniformlower} disappears
+in that limit.
+\end{proof}
+
+
+\section{A necessary divisor near the endpoint}\label{sec:necessary}
+
+We turn to Theorem~\ref{thm:small}. In the next two sections put
+\(R=1/\rho\), \(t=N-1\), \(z=\{t/R\}\) and take \(R\) large.
+The number of agents above the integer capacity bound is
+\(E_\rho(N)-z\). It is a nonnegative integer.
+
+\begin{lemma}\label{lem:necessary}
+Let \(H\ge1\) be an integer, \(t\ge4H\). If
+\(E_\rho(N)\le H/R\), there are integers \(0\le s\le2H\)
+and \(R\le p\le 16HR\) such that \(p\mid t-s\).
+One can take \(p\) to be a period of the minimum team.
+\end{lemma}
+\begin{proof}
+Take a minimizing cover. By~\eqref{eq:slack} its density is
+at least \(3/(4R)\). The labels with \(p_i s_i>2H\)
+have total rate at most \(E_\rho(N)/(2H)\le1/(2R)\).
+The remaining labels have first visits at most \(2H\), so
+there are at most \(2H+1\) of them. Their total rate is at
+least \(1/(4R)\). Some such label has period
+\(p\le 4R(2H+1)\le16HR\).
+Each period is at least \(R\). Finally,
+\(t\bmod p\le p s_i\), since at most \(1+\floor{t/p}\)
+visits are possible. Take \(s=t\bmod p\).
+\end{proof}
+
+We recall the two divisor estimates we use. In the following
+statements, probability for an integer means natural density.
+For every fixed \(Y\) the divisibility events are periodic.
+Write \(\ell(Y)=\log\log Y\).
+Ford's dyadic divisor estimate~\cite{Ford}, also stated
+in~\cite[(1.1)]{Rough}, gives
+\begin{equation}\label{eq:ford1}
+ \pr(\text{some }q\in(Y,2Y]\text{ divides }n)
+      \asymp (\log Y)^{-\beta}\ell(Y)^{-3/2}.
+\end{equation}
+For \(w=(\log Y)^4\), call an integer rough if every prime
+dividing it exceeds \(w\). We will also need
+\begin{equation}\label{eq:ford2}
+ \pr(\text{some rough }q\in(Y,2Y]\text{ divides }n)
+          \gg 1/A(Y).
+\end{equation}
+Indeed, first require \(n\) itself to be rough.
+By~\cite[Theorem~1(ii) and Remark~1]{Rough} the density with
+that requirement is bounded below by a constant times
+\[
+ \frac{\log\log w}
+ {(\log Y)^\beta(\log w)^{1/\log 2}\ell(Y)^{3/2}} .
+\]
+Here \(\log\log w\le\sqrt{\ell(Y)}\) for large \(Y\), and
+we let the counting range tend to infinity with \(Y,w\) fixed.
+Roughness of \(n\) is independent of having a rough divisor
+in the interval, by the Chinese remainder theorem. Its
+probability is at most \(1/\log w\), since the reciprocal
+Euler product contains the harmonic sum up to \(w\).
+Now \(1/2+1/\log 2<2\), giving~\eqref{eq:ford2}.
+
+\subsection{A small fractional part and a nearby multiple}
+
+Suppose first that \(R\) is not an integer.
+Take \(1\le H\le\log R\) and \(x=H/R\).
+Let \(\mathcal Z\) be the set of \(t\) with \(0<z\le x\).
+When \(\rho=a/b\) in lowest terms, remove those \(t\) for
+which \(j=at\bmod b\) is a multiple of \(a\).
+In this case \(a\ge2\) and there remain \(aH-H\) residue
+classes modulo \(b\). Thus in both the rational and irrational
+cases \(\mathcal Z\) has density at least \(x/2\).
+
+For \(0\le s\le2H\) let \(\mathcal D_s\) be the event
+that some integer in \([R,16HR]\) divides \(t-s\).
+By~\eqref{eq:ford1} and a union over \(O(\log(2H))\)
+dyadic intervals,
+\begin{equation}\label{eq:many}
+        \pr(\mathcal D_s)\ll (\log R)^{-\beta}\ell(R)^{-1/2}.
+\end{equation}
+For irrational \(\rho\), equidistribution on each progression
+gives \(\pr(\mathcal Z\cap\mathcal D_s)=x\pr(\mathcal D_s)\).
+We give the corresponding estimate for rational \(\rho\)
+uniformly in its denominator.
+
+\begin{lemma}\label{lem:joint}
+If \(\rho=a/b\) is in lowest terms with \(a\ge2\), then
+\[
+  \pr(\mathcal Z\cap\mathcal D_s)
+     \ll x\left(\ell(R)\pr(\mathcal D_s)+(\log R)^{-2}\right).
+\]
+\end{lemma}
+\begin{proof}
+For every divisor \(g\mid b\),
+\begin{equation}\label{eq:grate}
+              \pr(\mathcal Z,\ g\mid t-s)\le 4x/g .
+\end{equation}
+Indeed \(j-as\) must be a nonzero multiple of \(g\)
+of absolute value at most \(2aH\). Each \(j\) has probability
+\(1/b\). The removal of \(a\mid j\) excludes zero.
+
+Let \(w=(\log R)^4\) and let \(b_1\) be the part of \(b\)
+on primes larger than \(w\), retaining their full powers.
+First suppose \(b_1<R\). Conditional on any fixed value of
+\(t-s\bmod b\), the probability of \(\mathcal D_s\)
+depends only on \(g=\gcd(t-s,b)\). For example, inclusion
+and exclusion reduces this statement to a single condition
+\(d\mid t-s\), whose conditional probability is
+\(\gcd(d,b)/d\) if \(\gcd(d,b)\mid g\), and zero otherwise.
+Unconditionally the probability of this gcd is
+\(\varphi(b/g)/b\ge\varphi(b)/(bg)\).
+Thus~\eqref{eq:grate} gives
+\[
+       \pr(\mathcal Z\cap\mathcal D_s)
+            \le 4x\frac b{\varphi(b)}\pr(\mathcal D_s).
+\]
+Here \(b/\varphi(b)\ll\log w\). The primes of \(b_1\)
+contribute a bounded factor, since there are \(O(\log R)\)
+of them. For primes up to \(w\), the elementary estimate
+\(\prod_{p\le w}(1-1/p)^{-1}\ll\log w\) follows by comparing
+with \(\sum_{n\ge1} n^{-1-1/\log w}\).
+Indeed the log of the product ratio is
+\(O((\log w)^{-1}\sum_{p\le w}(\log p)/p)=O(1)\)
+by the prime count used in Lemma~\ref{lem:prob}.
+
+If \(b_1\ge R\), reserve prime powers of \(b_1\) until their
+product is at least \(R\), using at most \(1+\log_2 R\)
+distinct primes. By~\eqref{eq:grate} the joint cost with
+\(\mathcal Z\) of any reserved prime dividing \(t-s\)
+is \(O(x\log R/w)\). Test all other possible divisors in
+\(\mathcal D_s\) using only integers coprime to these primes.
+Conditional on the residue of \(t\) modulo their least common
+multiple, \(z\) is uniform on a translated grid of at least
+\(R\) points, since the reserved powers still divide its
+reduced denominator along this progression. The conditional
+chance of \(0<z\le x\) is at most \(x+1/R\le2x\).
+This proves the lemma.
+\end{proof}
+
+\begin{proof}[Lower bounds in Theorem~\ref{thm:small}]
+On \(\mathcal Z\), correct rounding implies
+\(E_\rho(N)=z\le H/R\). By Lemma~\ref{lem:necessary}
+we must then have \(\mathcal D_s\) for at least one of
+\(2H+1\) shifts, apart from a finite set.
+Take \(H=\floor{c(\log R)^\beta/\sqrt{\ell(R)}}\)
+for a small absolute \(c>0\). By Lemma~\ref{lem:joint}
+and~\eqref{eq:many}, these joint events cost at most \(x/4\)
+in total. For irrational \(\rho\), the same conclusion holds
+with \(H=\floor{c(\log R)^\beta\sqrt{\ell(R)}}\).
+This proves~\eqref{eq:smalllower} and its improvement.
+
+For integer \(R>1\), take \(R\mid t\), \(t>0\). Correct
+rounding would mean zero excess. By~\eqref{eq:slack} every
+label would then have zero slack and so would have to start
+at zero. One label cannot serve two consecutive slots.
+These multiples already have density \(1/R\). Together with
+the preceding estimates this gives the first inequality
+of~\eqref{eq:smallupper} for all sufficiently large \(R\).
+\end{proof}
+
+
+\subsection{Some reciprocal budgets}\label{sec:reciprocal}
+
+For integer \(R\) there is also a way to handle the excluded
+congruence \(j=as\) when \(R\) has few divisors. Let
+\(\tau(R)\) denote the number of positive divisors of \(R\).
+
+\begin{proposition}\label{prop:sparse}
+Along every sequence of integers \(R\to\infty\) satisfying
+\(\tau(R)=(\log R)^{o(1)}\), both lower and upper frequencies
+of \(B_{1/R}(1)\) are \(R^{-1}(\log R)^{\beta+o(1)}\).
+\end{proposition}
+\begin{proof}
+The upper bound will follow in Section~\ref{sec:tinyrho}.
+For the lower bound let
+\[
+  L=(\tau(R)\ell(R)^2)^{1/\beta},\qquad
+  H=\floor{(\log R)^\beta/L^2},\qquad x=H/R .
+\]
+Here \(L=(\log R)^{o(1)}\) and \(H\to\infty\).
+Use \(t=Rm+r\), \(1\le r\le H\). Keep only the \(m\)
+with no prime factor up to \(e^L\). The resulting density
+in \(t\) is \(\gg x/L\), by the elementary product bound
+in the proof of Lemma~\ref{lem:joint}.
+
+Correct rounding would give Lemma~\ref{lem:necessary} with
+\(p>R\), since a period equal to \(R\) exhausts the budget
+and cannot cover two consecutive slots alone.
+For a fixed \(s\le2H\) with \(s\ne r\), use
+Lemma~\ref{lem:joint} before imposing the restriction on \(m\).
+More precisely, take \(a=1,b=R,j=r\), and delete only
+\(r=s\) in that test. Its proof still applies, since only
+\(j-as\ne0\) was needed for~\eqref{eq:grate}.
+By~\eqref{eq:many} these events together have probability
+\[
+ \ll x H\sqrt{\ell(R)}(\log R)^{-\beta}=o(x/L).
+\]
+
+For the remaining shift \(s=r\) we need \(p\mid Rm\).
+Then \(q=p/\gcd(p,R)\) divides \(m\) and belongs to
+\((d,16Hd]\) for a divisor \(d=R/\gcd(p,R)\) of \(R\).
+In particular \(q>1\), so \(q>e^L\) and \(d>e^{L/2}\)
+for large \(R\). Conditioning on the restriction on \(m\)
+can only decrease the probability of having a divisor in
+this interval. Indeed, for the finitely many primes involved,
+it sets the small-prime valuations to zero and leaves the
+other valuations independent with their original distributions.
+Apply~\eqref{eq:ford1} to \(O(\log(2H))\) dyadic intervals
+for each such \(d\). The total conditional cost is
+\(O(\tau(R)\ell(R)L^{-\beta})=o(1)\).
+Thus the lower density of failures is \(\gg x/L\), as required.
+\end{proof}
+
+
+\section{Attaining the rounded bound at small budgets}\label{sec:tinyrho}
+
+We now prove the upper bounds in Theorem~\ref{thm:small}.
+A final greedy progression may cost almost one. We arrange
+that every earlier progression together costs much less.
+If rounding still fails, the fractional part \(z\) must be
+small enough to fit within this earlier cost. The argument
+keeps track of that event even for rational budgets.
+
+\subsection{Divisors at several nearby integers}
+
+\begin{lemma}\label{lem:shifts}
+Let \(Y\ge R/64\) and \(w=(\log Y)^4\). For positive integers
+\(b_0\) and \(U<w\), let \(B\) be the event that none of
+\[
+                 \floor{t/b_0}-1,\ldots,\floor{t/b_0}-U
+\]
+has a divisor in \((Y,2Y]\). Uniformly for \(0\le u\le1\),
+\[
+ \pr(B)\le e^{-cU/A(Y)},\qquad
+ \pr(B,\ z\le u)\le (u+b_0/R)e^{-cU/A(Y)} .
+\]
+\end{lemma}
+\begin{proof}
+We only test rough divisors. For rational \(\rho=a/b\) in
+lowest terms, reserve a product of full prime powers of \(b\)
+of size at least \(R\), using at most \(1+\log_2 R\) primes.
+Such a product exists since \(b\ge R\). Exclude the reserved
+primes from the tested divisors. No reservation is needed
+for an irrational budget. In~\eqref{eq:ford2} the total loss
+for any one shift is \(O(\log R/w)=o(1/A(Y))\), by bounding
+the probability of divisibility by any excluded prime above
+\(w\). The variable \(n=\floor{t/b_0}\) is uniform modulo any
+fixed integer in natural density.
+
+Let \(L\) be the least common multiple of the retained
+divisors. For uniform \(n\bmod L\), each prime power in \(L\)
+gives a vector of prime valuations of \(n-s\), truncated
+at the exponent in \(L\), for \(1\le s\le U\).
+Vectors for distinct primes are independent. Each has at most
+one positive coordinate, since the prime exceeds \(U\).
+
+For clarity, the product inequality we need follows directly.
+For a vector with at most one positive coordinate and two
+coordinatewise decreasing functions on disjoint sets of
+coordinates, subtract their respective values at zero.
+The differences are nonpositive and their product vanishes.
+Their covariance is therefore nonpositive. Concatenating
+independent vectors preserves the property. For two vectors,
+condition on the first, apply the inequality to the second,
+and then apply it again to the conditional means, which still
+decrease on disjoint coordinate sets of the first.
+Iterate over vectors. The no-divisor indicator for each shift
+is decreasing in its own column. Successive application to
+one indicator and the product of the others bounds the chance
+of joint failure by \((1-c/A(Y))^U\).
+
+The enlarged failure event is determined by \(t\bmod b_0 L\).
+Conditional on this residue, \(z\) is equidistributed for
+irrational budgets. In the rational case its grid has
+\(b/\gcd(b,b_0L)\ge R/b_0\) points by the reservation.
+This proves both inequalities.
+\end{proof}
+
+\subsection{A uniform estimate for growing divisors}
+
+The limiting argument also needs control of intervals whose
+sizes grow with \(X\). Fix \(R\) and let \(1\le N\le X\),
+\(t=N-1\). Write \(\gamma=1/32\) and
+\[
+             V(Y)=R^{-2}Y^{1-\gamma},\qquad
+             e=R^{-2}Y^{-\gamma}/8 .
+\]
+For \(b_0\ll (1+\log Y)^2\) we seek an integer \(q\in(Y,2Y]\)
+with
+\begin{equation}\label{eq:escape}
+             1\le \floor{t/b_0}\bmod q \le V(Y).
+\end{equation}
+
+\begin{lemma}\label{lem:largeq}
+For sufficiently large \(Y\) depending on \(R\), if
+\(Y\le X^{2/5}\), the probability of failure in~\eqref{eq:escape}
+is \(O_R(Y^{-1/3})\) on the first \(X\) endpoints.
+If \(X^{2/5}<Y\le 2X^{11/20}\), there is no failure for
+\(t\ge X^{9/10}\) and \(X\) sufficiently large depending on \(R\).
+\end{lemma}
+\begin{proof}
+For the first range use \(\{t/(b_0 q)\}\in[e/2,e)\).
+This implies~\eqref{eq:escape}, since the remainder there is
+\(\floor{q\{t/(b_0 q)\}}\). The second-moment proof of
+Lemma~\ref{lem:prob} applies with \(b_0\) in place of \(2^i\),
+the interval of all \(q\in(Y,2Y]\), and success width \(e/2\).
+It gives a failure probability
+\[
+        \ll e^{-2}\left(\frac{\log Y}{Y}
+                         +\frac{b_0 Y^2}{X}\right)
+          \ll_R Y^{-1/3}.
+\]
+Indeed the common period of a pair is at most \(4b_0Y^2\)
+and the off-diagonal gcd sum is \(O(Y^2\log Y)\).
+
+For the second range, put \(n=\floor{t/b_0}\), \(f(v)=n/v\),
+\(D=n/Y^3\). On \([Y,2Y]\) we have
+\(D/4\le f''\le 2D\). Uniformly in this range
+\[
+      \sqrt D=o_R(e^2),\qquad D^{-1/2}=o(Y).
+\]
+The first follows from \(D\le X^{-1/5}\) and
+\(e^2\gg_R X^{-11/320}\). The second follows from
+\(D^{-1/2}/Y=\sqrt{Y/n}\) and the lower bound for \(t\).
+Start at \(q_0=\floor Y+1\). By the pigeonhole principle
+there are integers \(1\le h\le\ceil{100/e}\) and \(a\) with
+\(\lvert hf'(q_0)-a\rvert\le e/100\).
+Put \(J=\ceil{20/(h\sqrt D)}\). All arguments of
+\[
+             F(j)=f(q_0+jh)-aj,\qquad 0\le j\le2J
+\]
+lie in the indicated range for \(f\).
+Consecutive differences have modulus at most
+\(e/100+4Jh^2D<e/8\) for large \(X\).
+But \(F(2J)-2F(J)+F(0)\ge J^2h^2D/4\ge100\),
+by integrating the second derivative. The range thus spans
+several units. Some fractional part belongs to \([e/2,e)\).
+For the corresponding \(q=q_0+jh\), the remainder is between
+\(qe/2\) and \(qe\). This proves~\eqref{eq:escape}.
+\end{proof}
+
+
+\subsection{The construction and its total cost}
+
+We use a more slowly growing sequence of base moduli than
+in Section~\ref{sec:upper}. At step \(i\ge1\), set
+\[
+ h=\floor{\log_2 i},\qquad b_i=2^{2h+2},\qquad
+ a_i=2^h(2(i-2^h)+1).
+\]
+Use the class \(a_i\bmod b_i q_i\), where \(q_i\) will be
+chosen next. All such classes are disjoint. Their elements
+have exact power of two \(2^h\), and the offsets with fixed
+\(h\) are distinct modulo \(b_i\). Also \(0<a_i<b_i\le4i^2\).
+If \(v=\floor{t/b_i}\bmod q_i\ge1\), the offset is reached
+in the last partial period. Thus the slack is
+\(\{t/(b_i q_i)\}<(v+1)/q_i\).
+For arbitrary \(v\) the slack is at most \(1+1/q_i\).
+As in~\eqref{eq:cost}, each unused slot gets a private label.
+
+Let \(\delta\) be the positive density still available,
+initially \(1/R\). At step \(i\) put \(Q=1/(b_i\delta)\).
+While \(Q<X^{11/20}\), choose an integer \(Q<q_i\le3Q\).
+This changes \(\delta\) to a positive value at most
+\(2\delta/3\). In particular at every step
+\[
+         Q\ge\frac{R(3/2)^{i-1}}{4i^2}\ge R/64.
+\]
+Use the grid \(Y_j=(R/64)(3/2)^j\), \(j=0,1,\ldots\).
+For the first \(Y_j\ge Q\) all integers in \((Y_j,2Y_j]\)
+are available choices. Necessarily \(i\le C_0(j+1)\)
+by the displayed bound, for an absolute constant \(C_0\).
+This also gives \(b_i\ll(1+\log Y_j)^2\).
+
+Fix a large constant \(K\). For \(1\le\lambda\le K\log R\)
+put \(U_j=\ceil{\lambda(j+1) A(Y_j)}\).
+This is less than \((\log Y_j)^4\) for large enough \(R\)
+depending on \(K\), uniformly in \(j\).
+Require
+\begin{equation}\label{eq:targetq}
+      q_i\in(Y_j,2Y_j],\qquad
+       1\le\floor{t/b_i}\bmod q_i\le\max(U_j,V(Y_j)).
+\end{equation}
+When each search succeeds the sum of the slacks so far is
+\[
+ \ll \sum_{j\ge0}(j+1)
+       \frac{U_j+1+V(Y_j)}{Y_j}
+       \ll \frac{\lambda A(R)}{R} .
+\]
+Here \(A(Y_j)\ll(1+j)^3 A(R)\), and both sums have geometric
+decay times polynomial factors. At the first \(Q\ge X^{11/20}\)
+take \(q_i=\floor Q+1\) and stop. This last label costs
+at most \(1+1/Q\). The final residual is at most
+\(1/(b_iQ^2)\), so its cost is at most \(X^{-1/10}\).
+Consequently, for an absolute \(C_1\), success implies
+\begin{equation}\label{eq:almost}
+       E_\rho(N)\le 1+C_1\lambda A(R)/R+o(1)
+               \qquad (X\to\infty).
+\end{equation}
+
+For every \(0\le u\le1\), the limiting upper frequency of
+a failed search jointly with \(z\le u\) is at most
+\begin{equation}\label{eq:jointfinal}
+             C e^{-c\lambda}(u+1/R).
+\end{equation}
+Indeed use all pairs \(i,j\) with \(i\le C_0(j+1)\),
+\(Y_j\le2X^{11/20}\). For fixed \(j\),
+Lemma~\ref{lem:shifts} bounds the joint cost of each pair by
+\((u+b_i/R)e^{-c\lambda(j+1)}\) since a divisor there gives
+a remainder from 1 to \(U_j<Y_j\). For the passage to infinitely
+many \(j\), omit \(t<X^{9/10}\) at negligible cost.
+By Lemma~\ref{lem:largeq} the contribution above any sufficiently
+large fixed index \(J\) is bounded by
+\(O_R(\sum_{j>J}(j+1)Y_j^{-1/3})\) uniformly for large \(X\).
+Now let \(X\) tend to infinity and then \(J\) tend to infinity.
+Summing the fixed-index estimates, using \(b_i\le4i^2\),
+proves~\eqref{eq:jointfinal}. This argument does not require
+a distributional assumption about the earlier choices.
+
+\begin{proof}[Upper bounds in Theorem~\ref{thm:small}]
+Put \(B=2C_1 A(R)/R\), enlarging \(C_1\) if needed.
+The frequency of \(z\le B\) is at most \(B+1/R\).
+On \(B_\rho(1)\) we have \(E_\rho(N)\ge1+z\).
+Thus on \(\lambda B<z\le 2\lambda B\) a failed search is
+necessary for all sufficiently large \(X\), by~\eqref{eq:almost}.
+For \(\lambda=1,2,4,\ldots\) up to \(K\log R\), sum
+\eqref{eq:jointfinal} with \(u=2\lambda B\), at total cost
+\(O(B)\). For \(z\) above the last interval take the largest
+such \(\lambda\) and \(u=1\). This costs \(O(R^{-cK/2})\).
+Take \(K\) large to prove~\eqref{eq:smallupper}.
+Since the right side of~\eqref{eq:almost} is less than two
+for large \(R,X\) even at that last \(\lambda\), the same
+last estimate proves the assertion for \(B_\rho(2)\) by
+choosing \(K\) in terms of \(M\).
+\end{proof}
+
+
+\section{Fluctuations of the horizon itself}
+
+The estimates concern the inverse function \(g_\rho\) because
+it is natural to count slots at fixed length. They also give
+a statement directly in terms of the critical horizon.
+For \(0<\rho<1\) write
+\[
+ L_k=\F_\rho(k)-1,\quad G_\rho(k)=k-\rho-(1-\rho)L_k,\quad
+ C_\rho(y)=\{k\ge1:G_\rho(k)\ge y\}.
+\]
+
+\begin{corollary}\label{cor:transfer}
+The assertions of Theorem~\ref{thm:tail} hold for \(G_\rho(k)\)
+in place of \(E_\rho(N)\), with the factorial subsequence
+replaced by a sequence of \(k\)'s tending to infinity.
+Theorem~\ref{thm:uniform} holds with \(G_\rho(k)\) and the
+length condition \(k\ge4(d+1)H^3\), allowing changes of
+the absolute constants in its upper bounds.
+\end{corollary}
+\begin{proof}
+Write \(\eta=1-\rho\). By~\eqref{eq:inverse},
+\(G_\rho(k)\ge E_\rho(L_k)\) and \(L_k\ge k\), so the
+pointwise lower bound in Theorem~\ref{thm:uniform} transfers.
+The pointwise upper bound for fixed \(\rho\) is
+Theorem~\ref{thm:growth}\textup{(i)}.
+
+If \(k\in C_\rho(y)\), \(y\ge0\), then all integers \(N\) with
+\begin{equation}\label{eq:bridge}
+              k-\rho-y<\eta N\le k+1-\rho-y
+\end{equation}
+are larger than \(L_k\), so that \(g_\rho(N)\ge k+1\) and
+\(E_\rho(N)\ge y\).
+These intervals are disjoint for different \(k\), and each
+has at least \(\floor{1/\eta}\ge1/(2\eta)\) integers.
+For \(k\le K\) all are contained in \([1,(K+1)/\eta]\).
+Thus the relative frequency up to \(K\) is at most four
+times the relative frequency of \(B_\rho(y)\) up to
+\(\floor{(K+1)/\eta}\). This proves the uniform upper bounds,
+including the moment conclusions and the assertion on
+exceptional budgets.
+
+Conversely, given \(N\) with \(E_\rho(N)\ge y+\rho\), take
+\[
+                       k=\ceil{\rho+\eta(N-1)+y}.
+\]
+Then \(1\le k<g_\rho(N)\). Hence \(L_k\le N-1\) and
+\(G_\rho(k)\ge y\). Each \(k\) has at most
+\(\ceil{1/\eta}\le 2/\eta\) preimages. Taking all \(N\)
+with \(\rho+\eta(N-1)+y\le K\) gives
+\(\dd(C_\rho(y))\ge\dd(B_\rho(y+\rho))/2\).
+The lower frequency bound follows by changing \(C\).
+For unboundedness and the subsequence bound apply the same
+map with \(N=b!\) and \(y=E_\rho(N)-\rho\) for large \(b\).
+Then \(k\sim\eta N\), by~\eqref{eq:point}.
+\end{proof}
+
+\section{Verification and further questions}
+
+The Lean~4 development uses nonnegative slots and labels
+\(0,\ldots,k-1\). The predicate \texttt{Fails} means that some
+finite length is not covered. Theorem \texttt{failure\_by\_width}
+gives the finite extension threshold for failures. Theorems
+\texttt{boundary\_upper} and \texttt{boundary\_lower}
+give the odd Fibonacci obstruction and the dyadic example.
+Theorems \texttt{density\_gap} and \texttt{margin\_upper}
+give the quantitative result above one.
+Theorem \texttt{dilute\_many} asserts the change in lifetime
+and density for any prescribed number of inserted levels.
+The upper-bound statements take sorted periods as input,
+which merely fixes a labelling. The formal statements use
+rational arithmetic for density. The comparison with a
+real-valued budget is an immediate numerical implication
+of those statements.
+
+Theorems \texttt{excess\_identity}, \texttt{first\_slack}
+and \texttt{multiple\_slack} verify~\eqref{eq:slack}
+and the individual counting inequalities.
+Theorem \texttt{divisor\_required} proves the finite implication
+in Lemma~\ref{lem:necessary} for rational budgets.
+Theorem \texttt{Shifts.product\_bound} gives the finite
+product inequality in Lemma~\ref{lem:shifts} for independent
+rows, each supported on vectors with at most one positive
+coordinate, and nonnegative tests decreasing when a zero is
+replaced. The application to valuations is made in the text.
+The asymptotic estimates, metric approximation argument
+and frequency results are paper proofs.
+The accompanying independent finite checks illustrate the
+definitions and test the combinatorial estimates. The proofs
+do not rest on statistical extrapolation.
+
+Several questions remain. Is \(2^k\) itself the critical horizon
+at density one? How narrow can the excess above one be while
+still permitting superexponential growth? For a given rational
+budget below one, do the sets \(B_\rho(y)\) have natural
+densities for all real \(y\)? The periodic estimates in
+Section~\ref{sec:upper} concern a sufficient construction and
+do not decide that question for optimal schedules.
+It would also be useful to settle the rounding exponent
+for general integer \(R\) in Theorem~\ref{thm:small}.
+
+\section*{Contributions and review status}
+
+Juan Camilo Osorio-Oviedo initiated this research, set the
+scope and verification requirements, and authorized release
+subject to review. OpenAI Codex developed the arguments,
+prepared the manuscript and implemented the verification.
+Separate AI reviewers were used for critical examination.
+Human mathematical review and journal peer review are pending.
+
+\begin{thebibliography}{10}
+\small
+\bibitem{Curtiss}
+D.~R.~Curtiss.
+\href{https://doi.org/10.2307/2299023}{On Kellogg's Diophantine
+problem}. \emph{Amer. Math. Monthly} \textbf{29} (1922), 380--387.
+
+\bibitem{Ford}
+K.~Ford.
+\href{https://doi.org/10.4007/annals.2008.168.367}{The distribution
+of integers with a divisor in a given interval}.
+\emph{Ann. of Math.} (2) \textbf{168} (2008), 367--433.
+
+\bibitem{Rough}
+K.~Ford.
+\href{https://doi.org/10.1017/S1446788719000442}{Rough integers
+with a divisor in a given interval}.
+\emph{J. Aust. Math. Soc.} \textbf{111} (2021), 17--36.
+Preprint \arxiv{1901.02548v2}.
+
+\bibitem{J}
+A.~Jalan. Finite horizons in pinwheel covering: How long can
+a failing team keep going? \arxiv{2612.45509v1}, 2026.
+
+\bibitem{Kan}
+S.~Kanellopoulos.
+\href{https://doi.org/10.4230/LIPIcs.ISAAC.2026.45}{Finite pinwheel covering}.
+\emph{ISAAC 2026}, LIPIcs \textbf{399}, Article 45.
+Full version \arxiv{2607.28574v5}.
+
+\bibitem{KT}
+V.~Kova\v c and Q.~Tang.
+Eventually greedy best Egyptian underapproximations of
+rational numbers via optimal control.
+\arxiv{2607.28387v3}, 2026.
+
+\bibitem{Nathanson}
+M.~B.~Nathanson.
+\href{https://doi.org/10.1016/j.jnt.2022.07.005}{Underapproximation
+by Egyptian fractions}. \emph{J. Number Theory}
+\textbf{242} (2023), 208--234.
+
+\bibitem{G}
+Research project initiated by J.~C.~Osorio-Oviedo.
+Long finite pinwheel covers from capped repetitions.
+\href{https://github.com/osvo/pinwheel-critical-horizons/tree/d34d3e34a0ba6b936088650402b417cd00b4d7a2}{Preprint,
+commit \texttt{d34d3e34a0ba}}, 30 December 2026.
+
+\bibitem{Trip}
+B.~Stone.
+Pinwheel covering: A tripling family and critical horizons beyond
+the dyadic scale.
+\href{https://github.com/blakestone-x/math/tree/3060808b7615d98d0bdb820f87117d25a4d5641e/Combinatorics/Jalan-PinwheelCovering-ExactTriplingCriticalHorizons-20261230}{Research note,
+commit \texttt{3060808b7615}}, 30 December 2026.
+
+\bibitem{StonePC}
+Blake Stone Research Repository.
+Pinwheel covering is PSPACE-complete.
+\href{https://github.com/blakestone-x/math/tree/ab13f1c04f0033bc82d703d216c187626ac49ba6/Graph-Algorithms/Fotakis-Et-Al-Pinwheel-Covering-PSPACE-Complete-20261229}{Research note,
+commit \texttt{ab13f1c04f00}}, 29 December 2026.
+
+\bibitem{Tensor}
+Independent research note, repository \texttt{blakestone-x/math}.
+Superexponential lower and double-exponential upper bounds for
+pinwheel covering critical horizons.
+\href{https://github.com/blakestone-x/math/tree/ec5b920aef0a6ce4138ed5e9f51b2e38ed4f6081/Combinatorics/Jalan-PinwheelCovering-SuperexponentialCriticalHorizon-PotentialTensorProduct-20261230}{Manuscript,
+commit \texttt{ec5b920aef0a}}, 30 December 2026.
+
+\bibitem{Takenouchi}
+T.~Takenouchi.
+\href{https://doi.org/10.11429/ppmsj1919.3.6_78}{On an
+indeterminate equation}.
+\emph{Proc. Phys.-Math. Soc. Japan} (3) \textbf{3} (1921), 78--92.
+\end{thebibliography}
+\end{document}
